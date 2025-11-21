@@ -1,0 +1,17 @@
+#!/bin/sh
+
+echo "Running pre-commit checks (Compile, PMD, Checkstyle)..."
+
+# Run compilation and code quality checks, suppressing Gradle's output
+# We only care about the final exit code.
+./gradlew assemble pmdMain pmdTest checkstyleMain checkstyleTest > /dev/null 2>&1
+
+# Check the exit code of the Gradle command
+if [ $? -ne 0 ]; then
+  echo "🚫 Pre-commit checks failed. Please fix the issues and try again."
+  echo "   (To see the full error output, run './gradlew assemble pmdMain pmdTest checkstyleMain checkstyleTest' manually)"
+  exit 1
+fi
+
+echo "✅ Pre-commit checks passed."
+exit 0
